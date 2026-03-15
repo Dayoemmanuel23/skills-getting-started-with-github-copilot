@@ -136,6 +136,48 @@ button:hover {
   display: none;
 }
 
+#bp-result {
+  margin-top: 20px;
+}
+
+.bp-category {
+  font-size: 1.1em;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.bp-normal {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+}
+
+.bp-warning {
+  background-color: #fff8e1;
+  color: #f57f17;
+  border: 1px solid #ffe082;
+}
+
+.bp-elevated {
+  background-color: #fff3e0;
+  color: #e65100;
+  border: 1px solid #ffcc80;
+}
+
+.bp-high {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+.bp-danger {
+  background-color: #b71c1c;
+  color: white;
+  border: 1px solid #7f0000;
+}
+
 footer {
   text-align: center;
   margin-top: 30px;

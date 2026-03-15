@@ -3,6 +3,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const activitySelect = document.getElementById("activity");
   const signupForm = document.getElementById("signup-form");
   const messageDiv = document.getElementById("message");
+  const bpForm = document.getElementById("bp-form");
+  const bpResult = document.getElementById("bp-result");
+  const bpCategory = document.getElementById("bp-category");
+  const bpRecommendation = document.getElementById("bp-recommendation");
 
   // Function to fetch activities from API
   async function fetchActivities() {
@@ -78,6 +82,40 @@ document.addEventListener("DOMContentLoaded", () => {
       messageDiv.className = "error";
       messageDiv.classList.remove("hidden");
       console.error("Error signing up:", error);
+    }
+  });
+
+  // Handle blood pressure form submission
+  bpForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const systolic = document.getElementById("systolic").value;
+    const diastolic = document.getElementById("diastolic").value;
+
+    try {
+      const response = await fetch(
+        `/blood-pressure/check?systolic=${encodeURIComponent(systolic)}&diastolic=${encodeURIComponent(diastolic)}`
+      );
+
+      const result = await response.json();
+
+      if (response.ok) {
+        bpCategory.textContent = `${result.systolic}/${result.diastolic} mmHg — ${result.category}`;
+        bpCategory.className = `bp-category bp-${result.color}`;
+        bpRecommendation.textContent = result.recommendation;
+        bpResult.classList.remove("hidden");
+      } else {
+        bpCategory.textContent = result.detail || "An error occurred";
+        bpCategory.className = "bp-category error";
+        bpRecommendation.textContent = "";
+        bpResult.classList.remove("hidden");
+      }
+    } catch (error) {
+      bpCategory.textContent = "Failed to check blood pressure. Please try again.";
+      bpCategory.className = "bp-category error";
+      bpRecommendation.textContent = "";
+      bpResult.classList.remove("hidden");
+      console.error("Error checking blood pressure:", error);
     }
   });
 
