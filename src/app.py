@@ -65,3 +65,39 @@ def signup_for_activity(activity_name: str, email: str):
     # Add student
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
+
+
+@app.get("/blood-pressure/check")
+def check_blood_pressure(systolic: int, diastolic: int):
+    """Check blood pressure and return category and recommendation"""
+    if systolic <= 0 or diastolic <= 0:
+        raise HTTPException(status_code=400, detail="Blood pressure values must be positive numbers")
+
+    if systolic > 180 or diastolic > 120:
+        category = "Hypertensive Crisis"
+        recommendation = "Seek emergency medical care immediately."
+        color = "danger"
+    elif systolic >= 140 or diastolic >= 90:
+        category = "High Blood Pressure Stage 2"
+        recommendation = "Consult a doctor as soon as possible. Lifestyle changes and medication may be needed."
+        color = "high"
+    elif systolic >= 130 or diastolic >= 80:
+        category = "High Blood Pressure Stage 1"
+        recommendation = "Talk to your doctor about lifestyle changes and possible medication."
+        color = "elevated"
+    elif systolic >= 120 and diastolic < 80:
+        category = "Elevated"
+        recommendation = "Adopt healthy lifestyle changes to prevent high blood pressure."
+        color = "warning"
+    else:
+        category = "Normal"
+        recommendation = "Great! Maintain a healthy lifestyle to keep your blood pressure in check."
+        color = "normal"
+
+    return {
+        "systolic": systolic,
+        "diastolic": diastolic,
+        "category": category,
+        "recommendation": recommendation,
+        "color": color
+    }
